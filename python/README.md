@@ -48,6 +48,23 @@ python paz_repack.py modified.xml --pamt /path/to/0.pamt --paz-dir /path/to/0003
     --entry "technique/rendererconfiguration.xml"
 ```
 
+## Checking for Game Updates
+
+Run `check_version.py` from the repository root to check the installed Steam game version (`meta/0.paver`) and Steam build ID (`appmanifest_3321460.acf`) against `../.env`:
+
+```bash
+cd ..
+./check_version.py
+```
+
+If `check_version.py` reports that the game has been updated (either the version or `Steam Build` changed):
+
+1. Update `.env` in the repository root:
+   - Set `PREVIOUS_VERSION` to the previous `NEW_VERSION`
+   - Set `NEW_VERSION` to the new game version (also available via `./check_version.py --short`)
+   - Set `STEAM_BUILD` to the new `Steam Build` number
+2. Run `./check_update.sh` to unpack `inputmap*.xml` for the new version and diff it against `PREVIOUS_VERSION`.
+
 ## How It Works
 
 PAZ archives store game assets indexed by `.pamt` files. Some entries (XML configs) are encrypted with ChaCha20 and/or compressed with LZ4.
